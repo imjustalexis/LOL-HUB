@@ -1,0 +1,19 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.class
+venv/
+.venv/
+
+# Ambiente e logs
+.env
+logs/
+*.log
+
+# Configs locais / backups do LoL
+config/profiles/
+
+# IDE / Sistema
+.vscode/
+.DS_Store
+Thumbs.db
