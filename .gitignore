@@ -9,9 +9,15 @@ venv/
 .env
 logs/
 *.log
+*.tmp
 
 # Configs locais / backups do LoL
 config/profiles/
+
+# Compilação / Executável (PyInstaller)
+build/
+dist/
+*.spec
 
 # IDE / Sistema
 .vscode/

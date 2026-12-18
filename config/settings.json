@@ -1,0 +1,150 @@
+{
+  "lol_config_path": "C:\\Riot Games\\League of Legends\\Config",
+  "hub": {
+    "selected_league": "lcs",
+    "leagues": [
+      {
+        "id": "cblol",
+        "name": "CBLOL",
+        "region": "Brasil",
+        "url": "https://lolesports.com/live/cblol"
+      },
+      {
+        "id": "lck",
+        "name": "LCK",
+        "region": "Coreia",
+        "url": "https://lolesports.com/live/lck"
+      },
+      {
+        "id": "lec",
+        "name": "LEC",
+        "region": "Europa",
+        "url": "https://lolesports.com/live/lec"
+      },
+      {
+        "id": "lpl",
+        "name": "LPL",
+        "region": "China",
+        "url": "https://lolesports.com/live/lpl"
+      },
+      {
+        "id": "lcs",
+        "name": "LCS",
+        "region": "América do Norte",
+        "url": "https://lolesports.com/live/lcs"
+      },
+      {
+        "id": "intl",
+        "name": "LoL Esports",
+        "region": "Global / Agenda",
+        "url": "https://lolesports.com/"
+      }
+    ],
+    "pinned_official": [
+      {
+        "id": "patch_notes",
+        "title": "Notas da Atualização (Patch Atual)",
+        "subtitle": "Site oficial • leagueoflegends.com",
+        "tag": "PATCH NOTES",
+        "url": "https://www.leagueoflegends.com/pt-br/news/tags/patch-notes/"
+      },
+      {
+        "id": "patch_history",
+        "title": "Histórico de Patches",
+        "subtitle": "Wiki Oficial do LoL • wiki.leagueoflegends.com",
+        "tag": "HISTÓRICO",
+        "url": "https://wiki.leagueoflegends.com/en-us/Patch"
+      },
+      {
+        "id": "champ_history",
+        "title": "Histórico de Campeões & Mudanças",
+        "subtitle": "Wiki Oficial do LoL • wiki.leagueoflegends.com",
+        "tag": "CAMPEÕES",
+        "url": "https://wiki.leagueoflegends.com/en-us/"
+      },
+      {
+        "id": "official_news",
+        "title": "Notícias Oficiais do LoL",
+        "subtitle": "Dev Blogs, atualizações e eventos",
+        "tag": "OFICIAL",
+        "url": "https://www.leagueoflegends.com/pt-br/news/"
+      }
+    ],
+    "rioters": [
+      {
+        "id": "lol_official_x",
+        "title": "@LeagueOfLegends",
+        "subtitle": "Perfil oficial no X",
+        "tag": "RIOT OFICIAL",
+        "url": "https://x.com/LeagueOfLegends"
+      },
+      {
+        "id": "phroxzon_x",
+        "title": "@RiotPhroxzon",
+        "subtitle": "Lead Gameplay • Prévias e contexto de patch",
+        "tag": "RIOTER",
+        "url": "https://x.com/RiotPhroxzon"
+      },
+      {
+        "id": "cblol_x",
+        "title": "@CBLOL",
+        "subtitle": "Cobertura oficial do CBLOL no X",
+        "tag": "ESPORTS",
+        "url": "https://x.com/CBLOL"
+      },
+      {
+        "id": "lolesports_x",
+        "title": "@lolesports",
+        "subtitle": "Atualizações globais do competitivo",
+        "tag": "ESPORTS",
+        "url": "https://x.com/lolesports"
+      }
+    ],
+    "leakers": [
+      {
+        "id": "spideraxe_x",
+        "title": "@Spideraxe30",
+        "subtitle": "PBE, datamines e mudanças de balanceamento",
+        "tag": "PBE / UPDATE",
+        "url": "https://x.com/Spideraxe30"
+      },
+      {
+        "id": "skinspotlights_x",
+        "title": "@SkinSpotlights",
+        "subtitle": "Skins, animações e conteúdos do PBE",
+        "tag": "PBE / SKINS",
+        "url": "https://x.com/SkinSpotlights"
+      },
+      {
+        "id": "leagueofleaks_x",
+        "title": "@LeagueOfLeaks",
+        "subtitle": "Vazamentos e novidades futuras",
+        "tag": "LEAKER",
+        "url": "https://x.com/LeagueOfLeaks"
+      }
+    ],
+    "quick_links": [
+      {
+        "id": "opgg",
+        "name": "OP.GG",
+        "url": "https://www.op.gg/"
+      },
+      {
+        "id": "ugg",
+        "name": "U.GG",
+        "url": "https://u.gg/"
+      },
+      {
+        "id": "leagueofgraphs",
+        "name": "League of Graphs",
+        "url": "https://www.leagueofgraphs.com/"
+      },
+      {
+        "id": "lolalytics",
+        "name": "LoLalytics",
+        "url": "https://lolalytics.com/"
+      }
+    ]
+  },
+  "active_profile": "_auto_backup"
+}

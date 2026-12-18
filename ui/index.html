@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOL HUB</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header compacto -->
+    <header class="app-header">
+      <div class="header-brand">
+        <h1><span class="brand-text">LOL <span class="accent">HUB</span></span><span class="version-tag">v1.0</span></h1>
+      </div>
+
+      <nav class="tabs-nav" aria-label="Navegação principal">
+        <button type="button" class="tab-btn active" data-tab="hub" aria-selected="true">HUB</button>
+        <button type="button" class="tab-btn" data-tab="configs" aria-selected="false">CONFIGS</button>
+      </nav>
+
+      <div class="header-right">
+        <div class="zoom-controls" hidden>
+          <button type="button" id="btn-zoom-out" title="Diminuir zoom (Ctrl -)">−</button>
+          <span id="zoom-bubble" class="zoom-bubble" hidden>140%</span>
+          <button type="button" id="btn-zoom-in" title="Aumentar zoom (Ctrl +)">+</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dock rápido de status (sempre visível) -->
+    <section class="status-dock" aria-label="Status rápido">
+      <div class="quick-links-grid dock-shortcuts dock-center" id="quick-links-grid"></div>
+      <div class="dock-right">
+        <div class="dock-item dock-profile">
+          <span class="dock-label">PERFIL ATIVO</span>
+          <strong id="dock-active-profile" class="dock-value">default</strong>
+        </div>
+        <div class="dock-actions">
+          <button type="button" id="dock-btn-readonly" class="dock-toggle" data-action="toggle-readonly" aria-pressed="false">
+            <span class="toggle-dot"></span>
+            <span class="toggle-text">Somente Leitura</span>
+            <span class="toggle-state">DESLIGADO</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast de feedback -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Conteúdo Principal -->
+    <main class="app-main">
+      <!-- ABA HUB -->
+      <section id="tab-hub" class="tab-panel active" role="tabpanel">
+        <div class="hub-layout">
+          <div class="hub-col-main">
+            <!-- Bloco 1: Ao Vivo & Ligas -->
+            <section class="hub-block">
+              <div class="section-header section-header-inline">
+                <h2>AO VIVO &amp; LIGAS</h2>
+                <div class="league-filter-wrapper">
+                  <button type="button" class="btn-filter-leagues" id="btn-toggle-league-filter" title="Filtrar ligas visíveis">⚙ Ligas</button>
+                  <div class="league-filter-popover" id="league-filter-popover" hidden></div>
+                </div>
+              </div>
+              <div id="league-pills" class="league-pills" role="tablist" aria-label="Seleção de liga"></div>
+              <div id="league-featured" class="league-featured-card"></div>
+            </section>
+
+            <!-- Bloco 2: FIXADOS // OFICIAIS -->
+            <section class="hub-block">
+              <div class="section-header">
+                <h2>FIXADOS // OFICIAIS</h2>
+              </div>
+              <div id="pinned-official-list" class="pinned-grid"></div>
+            </section>
+          </div>
+
+          <aside class="hub-col-rail">
+            <!-- Bloco: RIOTERS NO X -->
+            <section class="hub-block rioters-rail-block">
+              <div class="section-header">
+                <h2>RIOTERS NO X</h2>
+              </div>
+              <div class="rioters-list" id="rioters-list"></div>
+            </section>
+
+            <!-- Bloco 3: UPDATES // LEAKERS -->
+            <section class="hub-block">
+              <div class="section-header">
+                <h2>UPDATES // LEAKERS</h2>
+              </div>
+              <div id="leakers-list" class="leakers-grid"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ABA CONFIGS -->
+      <section id="tab-configs" class="tab-panel" role="tabpanel" hidden>
+        <!-- Pasta do LoL -->
+        <section class="config-block">
+          <div class="section-header">
+            <h2>PASTA DO LOL</h2>
+          </div>
+          <form id="lol-path-form" class="inline-form path-form" novalidate>
+            <input type="text" id="lol-path-input" placeholder="C:\Riot Games\League of Legends\Config" />
+            <button type="submit" id="btn-save-path" class="btn btn-primary">Salvar Caminho</button>
+          </form>
+        </section>
+
+        <!-- Quick Toggles -->
+        <section class="config-block">
+          <div class="section-header">
+            <h2>QUICK TOGGLES</h2>
+          </div>
+          <div class="toggles-grid">
+            <div class="toggle-card">
+              <div class="toggle-card-info">
+                <h3>Somente Leitura</h3>
+                <p>Protege <code>game.cfg</code>, <code>PersistedSettings.json</code> e <code>input.ini</code> contra alterações do cliente.</p>
+              </div>
+              <button type="button" id="cfg-btn-readonly" class="btn-switch" data-action="toggle-readonly" aria-pressed="false">
+                <span class="switch-state">DESLIGADO</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Perfis & Backups -->
+        <section class="config-block">
+          <div class="section-header">
+            <h2>PERFIS &amp; BACKUPS</h2>
+          </div>
+          <form id="profile-save-form" class="inline-form" novalidate>
+            <input type="text" id="profile-name-input" placeholder="Nome do perfil (ex: ranked)" maxlength="32" />
+            <button type="submit" id="btn-save-profile" class="btn btn-primary">Salvar Perfil</button>
+          </form>
+
+          <!-- Confirmação inline antes de sobrescrever -->
+          <div id="profile-confirm-box" class="confirm-inline" hidden>
+            <p id="profile-confirm-text"></p>
+            <div class="confirm-actions">
+              <button type="button" id="btn-confirm-apply" class="btn btn-accent">Confirmar Aplicação</button>
+              <button type="button" id="btn-cancel-apply" class="btn btn-ghost">Cancelar</button>
+            </div>
+          </div>
+
+          <div id="profiles-list" class="profiles-list"></div>
+        </section>
+
+        <!-- Preview Interpretado -->
+        <section class="config-block">
+          <div class="section-header">
+            <h2>PREVIEW INTERPRETADO</h2>
+          </div>
+          <div id="preview-warnings" class="warnings-box" hidden></div>
+          <div class="preview-grid">
+            <article class="preview-card">
+              <h3>VÍDEO</h3>
+              <dl id="preview-video" class="preview-dl"></dl>
+            </article>
+            <article class="preview-card">
+              <h3>GAMEPLAY</h3>
+              <dl id="preview-gameplay" class="preview-dl"></dl>
+            </article>
+            <article class="preview-card">
+              <h3>PRIVACIDADE</h3>
+              <dl id="preview-privacy" class="preview-dl"></dl>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Backdrop quando Mini-Browser Desktop está ativo -->
+  <div id="popup-backdrop" hidden>
+    <div id="popup-built-in-bar">
+      <span id="popup-active-title">Mini-browser</span>
+      <div class="popup-bar-actions">
+        <button type="button" id="btn-open-active-external" class="btn btn-ghost">Abrir no navegador padrão</button>
+        <button type="button" id="btn-close-active-popup" class="btn btn-primary">Fechar</button>
+      </div>
+    </div>
+    <div id="popup-stage"></div>
+  </div>
+
+  <!-- Modal Mock Mini-Browser Popup -->
+  <div id="popup-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="popup-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-badge">MINI-BROWSER (MOCK)</span>
+        <h3 id="popup-modal-title">Título</h3>
+      </div>
+      <div class="modal-body">
+        <p class="modal-url" id="popup-modal-url"></p>
+        <p class="modal-hint">No app desktop, esta página abre em uma janela WebView2 isolada sem login.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-open-external" class="btn btn-primary">Abrir no navegador padrão</button>
+        <button type="button" id="btn-close-modal" class="btn btn-ghost">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Novo Atalho Rápido -->
+  <div id="add-link-modal" hidden role="dialog" aria-modal="true" aria-labelledby="add-link-modal-title">
+    <div class="add-link-modal-card">
+      <div class="modal-header">
+        <h3 id="add-link-modal-title">NOVO ATALHO</h3>
+      </div>
+      <form id="add-link-modal-form" class="add-link-modal-form" novalidate>
+        <input type="url" id="modal-link-url" placeholder="https://exemplo.gg" required />
+        <input type="text" id="modal-link-name" placeholder="Nome do atalho" required />
+        <div class="modal-footer">
+          <button type="button" class="btn" id="btn-cancel-add-link">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-confirm-add-link">Adicionar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
