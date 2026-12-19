@@ -22,25 +22,26 @@ Central desktop minimalista para **League of Legends** (tema preto com o dourado
 
 ## Como usar (Windows)
 
-> **Em breve:** o executável pronto (`.exe`) será disponibilizado na aba **Releases** aqui do GitHub — bastará baixar e abrir, sem precisar instalar nada.
+> **Em breve:** o executável pronto (`.exe`) ficará disponível na aba **Releases** aqui do GitHub — bastará baixar e abrir, sem precisar instalar nada.
 
-Enquanto isso, se quiser rodar direto pelo código, abra a seção abaixo.
+Por enquanto, se quiser rodar direto pelo código, clique na seção abaixo.
 
 ---
 
 <details>
 <summary><strong>Para desenvolvedores (executar pelo código e estrutura)</strong></summary>
 
-### Como executar
-Requer **Python 3.11+**.
+### Requisitos
+- **Python 3.11+**
 
+### Como executar
 ```bash
 pip install -r requirements.txt
 python main.py
 ```
 
 ### Testes do núcleo
-Os testes usam uma pasta temporária e não alteram os arquivos reais do seu jogo:
+Os testes rodam em uma pasta temporária e não alteram os arquivos reais do seu jogo:
 ```bash
 python test_core.py
 ```
@@ -56,8 +57,6 @@ lol_hub/
 ├── main.py
 ├── test_core.py
 ├── requirements.txt
-├── SPEC.md
-├── AGENTS.md
 ├── config/
 │   ├── settings.json
 │   └── profiles/
