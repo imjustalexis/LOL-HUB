@@ -580,7 +580,8 @@
       pathStatusEl.textContent = lol_path || "Caminho não definido";
     }
     document.getElementById("lol-path-input").value = lol_path || "";
-    document.getElementById("dock-active-profile").textContent = active_profile || "nenhum";
+    const activeLabel = active_profile === "_auto_backup" ? "Backup Automático" : (active_profile || "nenhum");
+    document.getElementById("dock-active-profile").textContent = activeLabel;
 
     syncToggleUI("dock-btn-readonly", "cfg-btn-readonly", read_only);
 

@@ -125,11 +125,6 @@
     ],
     "quick_links": [
       {
-        "id": "opgg",
-        "name": "OP.GG",
-        "url": "https://www.op.gg/"
-      },
-      {
         "id": "ugg",
         "name": "U.GG",
         "url": "https://u.gg/"
