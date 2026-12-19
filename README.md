@@ -5,18 +5,18 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
 
-Central desktop minimalista para **League of Legends** (tema preto com o dourado oficial do LoL), feita para ficar aberta no monitor secundário. Reúne gerenciador local de configurações, central de campeonatos/notícias e um mini-navegador leve sem login.
+O **LOL HUB** nasceu de um projeto pessoal: eu sentia falta de ter um painel único no segundo monitor para acompanhar o cenário competitivo de **League of Legends** sem precisar deixar dezenas de abas abertas. Feito para fãs do competitivo, ele reúne campeonatos, atualizações, notícias, Rioters e leakers em um só lugar — junto de um mini-navegador leve sem login e um gerenciador local de configurações.
 
 ---
 
 ## O que o aplicativo faz
 
-- **Trava Somente Leitura (1 clique):** protege `game.cfg`, `PersistedSettings.json` e `input.ini` contra alterações da nuvem da Riot e destrava automaticamente ao aplicar um perfil.
-- **Perfis e Backups locais:** salva e restaura seus presets com confirmação antes de sobrescrever, incluindo **Backup Automático** de segurança.
-- **Prévia das configurações:** mostra de forma legível seus dados atuais de **Vídeo**, **Gameplay** e **Privacidade**.
-- **Hub de Esports e Notícias:** seletor de ligas (`CBLOL`, `LCK`, `LEC`, `LPL`, `LCS` e `LoL Esports`) com filtro de ligas visíveis, além de atalhos fixados para Notas da Atualização, Histórico de Patches, Campeões, Notícias Oficiais, Rioters no X e Leakers/PBE.
-- **Atalhos Rápidos:** barra superior com sites úteis (`OP.GG`, `U.GG`, `League of Graphs`, `LoLalytics`) e botão `+ Adicionar` que sugere automaticamente o nome do site pelo link.
+- **Central de Esports e Ligas:** seletor rápido de campeonatos (`CBLOL`, `LCS`, `LEC`, `LCK`, `LPL` e `LoL Esports`) com filtro de ligas visíveis e indicação de transmissão ao vivo ou calendário.
+- **Notícias, Notas de Atualização e Rioters:** atalhos fixados para Notas da Atualização, Histórico de Patches, Histórico de Campeões, Notícias Oficiais e perfis de Rioters no X.
+- **Updates e Leakers (PBE):** seção dedicada para acompanhar novidades do PBE e vazamentos em um só lugar.
+- **Atalhos Rápidos:** barra superior com sites úteis (`OP.GG`, `U.GG`, `League of Graphs`, `LoLalytics`) e botão `+ Adicionar` que sugere automaticamente o nome do site pelo endereço.
 - **Mini-Navegador leve:** abre integrado à janela, sem barra de endereço e sem login salvo, liberando memória ao fechar. Conta com botão para **Abrir no navegador padrão** caso algum site peça login ou falhe.
+- **Trava Somente Leitura e Backups locais:** protege `game.cfg`, `PersistedSettings.json` e `input.ini` contra alterações da nuvem da Riot com 1 clique, salva e restaura perfis com confirmação e cria **Backup Automático** com prévia legível das configurações.
 
 ---
 
